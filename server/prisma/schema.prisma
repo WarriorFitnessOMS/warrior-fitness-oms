@@ -16,3 +16,12 @@ model Admin {
   username String @unique
   password String // saved as a bcrypt hash, never plain text
 }
+
+// Membership plans like Monthly, 3 Months, Yearly
+model Plan {
+  id           Int     @id @default(autoincrement())
+  name         String
+  price        Int // in rupees
+  durationDays Int
+  description  String?
+}
