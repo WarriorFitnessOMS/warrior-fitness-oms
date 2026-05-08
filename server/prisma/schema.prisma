@@ -19,9 +19,27 @@ model Admin {
 
 // Membership plans like Monthly, 3 Months, Yearly
 model Plan {
-  id           Int     @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   name         String
   price        Int // in rupees
   durationDays Int
   description  String?
+  members      Member[]
+}
+
+// Gym members (they do not log in)
+model Member {
+  id         Int       @id @default(autoincrement())
+  fullName   String
+  phone      String
+  email      String?
+  gender     String
+  birthDate  DateTime?
+  address    String?
+  joinDate   DateTime  @default(now())
+  active     Boolean   @default(true)
+  expiryDate DateTime? // set when a payment is made
+  frozenAt   DateTime? // date the membership was frozen (null = not frozen)
+  planId     Int?
+  plan       Plan?     @relation(fields: [planId], references: [id])
 }
