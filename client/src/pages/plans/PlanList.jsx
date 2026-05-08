@@ -47,6 +47,7 @@ export default function PlanList() {
               <p className="mt-2 text-3xl font-extrabold text-brand">{money(p.price)}</p>
               <p className="text-sm text-gray-400">for {p.durationDays} days</p>
               {p.description && <p className="mt-3 text-gray-300">{p.description}</p>}
+              <p className="mt-3 text-sm font-semibold">{p._count.members} members on this plan</p>
               <div className="mt-auto space-x-4 pt-4">
                 <Link to={"/plans/" + p.id + "/edit"} className="text-brand hover:underline">Edit</Link>
                 <button onClick={() => setDeleteId(p.id)} className="text-red-400 hover:underline">Delete</button>
