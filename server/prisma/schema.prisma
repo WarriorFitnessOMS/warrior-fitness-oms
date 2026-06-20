@@ -42,4 +42,30 @@ model Member {
   frozenAt   DateTime? // date the membership was frozen (null = not frozen)
   planId     Int?
   plan       Plan?     @relation(fields: [planId], references: [id])
+  workoutId  Int? // workout plan the member follows (common or custom)
+  workout    Workout?  @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+}
+
+// Workout plan. A common plan is shared by many members,
+// a custom plan is made for one member.
+model Workout {
+  id        Int        @id @default(autoincrement())
+  title     String
+  details   String? // extra notes for the member
+  common    Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  members   Member[]
+  exercises Exercise[]
+}
+
+// One exercise row inside a workout plan
+model Exercise {
+  id        Int     @id @default(autoincrement())
+  day       String // Monday, Tuesday ...
+  name      String
+  sets      Int
+  reps      String // "10" or "8-12" or "30 sec"
+  weight    Float? // kg, empty for body weight
+  workoutId Int
+  workout   Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
 }

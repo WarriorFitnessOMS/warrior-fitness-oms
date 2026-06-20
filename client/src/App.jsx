@@ -10,6 +10,9 @@ import MemberForm from "./pages/members/MemberForm.jsx";
 import MemberProfile from "./pages/members/MemberProfile.jsx";
 import PlanList from "./pages/plans/PlanList.jsx";
 import PlanForm from "./pages/plans/PlanForm.jsx";
+import WorkoutList from "./pages/workouts/WorkoutList.jsx";
+import WorkoutForm from "./pages/workouts/WorkoutForm.jsx";
+import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
 
 export default function App() {
   return (
@@ -28,6 +31,11 @@ export default function App() {
         <Route path="/plans" element={<PlanList />} />
         <Route path="/plans/new" element={<PlanForm />} />
         <Route path="/plans/:id/edit" element={<PlanForm />} />
+
+        <Route path="/workouts" element={<WorkoutList />} />
+        <Route path="/workouts/new" element={<WorkoutForm />} />
+        <Route path="/workouts/:id/edit" element={<WorkoutForm />} />
+        <Route path="/workouts/:id/print" element={<WorkoutPrint />} />
 
         <Route path="/password" element={<ChangePassword />} />
       </Route>
