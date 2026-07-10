@@ -24,6 +24,7 @@ export async function getMember(req, res) {
     where: { id: Number(req.params.id) },
     include: {
       plan: true,
+      attendance: { orderBy: { checkIn: "desc" }, take: 10 },
     },
   });
 
