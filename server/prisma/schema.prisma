@@ -47,6 +47,8 @@ model Member {
   attendance Attendance[]
   workoutId  Int? // workout plan the member follows (common or custom)
   workout    Workout?     @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+  mealId     Int? // meal plan the member follows (common or custom)
+  meal       Meal?        @relation(fields: [mealId], references: [id], onDelete: SetNull)
 }
 
 // Cash payments for a plan
@@ -94,4 +96,15 @@ model Exercise {
   weight    Float? // kg, empty for body weight
   workoutId Int
   workout   Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+}
+
+// Meal plan. A common plan is shared by many members,
+// a custom plan is made for one member.
+model Meal {
+  id        Int      @id @default(autoincrement())
+  title     String
+  details   String
+  common    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  members   Member[]
 }
