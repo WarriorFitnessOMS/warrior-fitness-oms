@@ -3,11 +3,12 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../../api.js";
 import useApi from "../../hooks/useApi.js";
-import { date } from "../../utils/format.js";
+import { date, money, time } from "../../utils/format.js";
 import { memberStatus } from "../../utils/status.js";
 import { downloadCsv } from "../../utils/csv.js";
 import PageTitle from "../../components/PageTitle.jsx";
 import Panel from "../../components/Panel.jsx";
+import Table from "../../components/Table.jsx";
 import StatusPill from "../../components/StatusPill.jsx";
 import Button from "../../components/Button.jsx";
 import ConfirmDelete from "../../components/ConfirmDelete.jsx";
@@ -37,7 +38,7 @@ export default function MemberProfile() {
     }
   }
 
-  // Save this member's details as a CSV file
+  // Save this member's details, payments and check-ins as a CSV file
   function exportCsv() {
     const rows = [
       ["Member Details"],
@@ -52,6 +53,14 @@ export default function MemberProfile() {
       ["Plan", m.plan?.name || "-"],
       ["Expiry", date(m.expiryDate)],
       ["Status", memberStatus(m)],
+      [],
+      ["Payments"],
+      ["Transaction No", "Paid Date", "Expiry Date", "Plan", "Amount (Rs)"],
+      ...m.payments.map((p) => [p.transactionNo, date(p.paidAt), date(p.expiryDate), p.plan.name, p.amount]),
+      [],
+      ["Last 10 Check-ins"],
+      ["Date", "Time"],
+      ...m.attendance.map((a) => [date(a.checkIn), time(a.checkIn)]),
     ];
     downloadCsv(m.fullName.replaceAll(" ", "-") + ".csv", rows);
   }
@@ -98,6 +107,30 @@ export default function MemberProfile() {
           {m.frozenAt && <InfoRow label="Frozen Since" value={date(m.frozenAt)} />}
         </div>
         <div className="mt-4"><StatusPill status={memberStatus(m)} /></div>
+      </Panel>
+
+      <Panel title="Payments">
+        <Table headers={["Paid Date", "Expiry Date", "Plan", "Amount"]}>
+          {m.payments.map((p) => (
+            <tr key={p.id}>
+              <td>{date(p.paidAt)}</td>
+              <td>{date(p.expiryDate)}</td>
+              <td>{p.plan.name}</td>
+              <td>{money(p.amount)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Panel>
+
+      <Panel title="Last 10 Check-ins">
+        <Table headers={["Date", "Time"]}>
+          {m.attendance.map((a) => (
+            <tr key={a.id}>
+              <td>{date(a.checkIn)}</td>
+              <td>{time(a.checkIn)}</td>
+            </tr>
+          ))}
+        </Table>
       </Panel>
     </div>
   );

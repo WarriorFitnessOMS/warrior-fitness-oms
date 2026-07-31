@@ -10,6 +10,13 @@ import MemberForm from "./pages/members/MemberForm.jsx";
 import MemberProfile from "./pages/members/MemberProfile.jsx";
 import PlanList from "./pages/plans/PlanList.jsx";
 import PlanForm from "./pages/plans/PlanForm.jsx";
+import PaymentList from "./pages/payments/PaymentList.jsx";
+import RecordPayment from "./pages/payments/RecordPayment.jsx";
+import Receipt from "./pages/payments/Receipt.jsx";
+import DueList from "./pages/payments/DueList.jsx";
+import IncomeReport from "./pages/payments/IncomeReport.jsx";
+import CheckIn from "./pages/attendance/CheckIn.jsx";
+import AttendanceHistory from "./pages/attendance/AttendanceHistory.jsx";
 import WorkoutList from "./pages/workouts/WorkoutList.jsx";
 import WorkoutForm from "./pages/workouts/WorkoutForm.jsx";
 import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
@@ -31,6 +38,15 @@ export default function App() {
         <Route path="/plans" element={<PlanList />} />
         <Route path="/plans/new" element={<PlanForm />} />
         <Route path="/plans/:id/edit" element={<PlanForm />} />
+
+        <Route path="/payments" element={<PaymentList />} />
+        <Route path="/payments/new" element={<RecordPayment />} />
+        <Route path="/payments/due" element={<DueList />} />
+        <Route path="/payments/report" element={<IncomeReport />} />
+        <Route path="/payments/:id/receipt" element={<Receipt />} />
+
+        <Route path="/attendance" element={<CheckIn />} />
+        <Route path="/attendance/history" element={<AttendanceHistory />} />
 
         <Route path="/workouts" element={<WorkoutList />} />
         <Route path="/workouts/new" element={<WorkoutForm />} />

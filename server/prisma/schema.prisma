@@ -19,31 +19,57 @@ model Admin {
 
 // Membership plans like Monthly, 3 Months, Yearly
 model Plan {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   name         String
   price        Int // in rupees
   durationDays Int
   description  String?
   members      Member[]
+  payments     Payment[]
 }
 
 // Gym members (they do not log in)
 model Member {
-  id         Int       @id @default(autoincrement())
+  id         Int          @id @default(autoincrement())
   fullName   String
   phone      String
   email      String?
   gender     String
   birthDate  DateTime?
   address    String?
-  joinDate   DateTime  @default(now())
-  active     Boolean   @default(true)
+  joinDate   DateTime     @default(now())
+  active     Boolean      @default(true)
   expiryDate DateTime? // set when a payment is made
   frozenAt   DateTime? // date the membership was frozen (null = not frozen)
   planId     Int?
-  plan       Plan?     @relation(fields: [planId], references: [id])
+  plan       Plan?        @relation(fields: [planId], references: [id])
+  payments   Payment[]
+  attendance Attendance[]
   workoutId  Int? // workout plan the member follows (common or custom)
-  workout    Workout?  @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+  workout    Workout?     @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+}
+
+// Cash payments for a plan
+model Payment {
+  id            Int       @id @default(autoincrement())
+  transactionNo String    @unique
+  amount        Int
+  method        String    @default("Cash")
+  paidAt        DateTime  @default(now())
+  expiryDate    DateTime?
+  note          String?
+  memberId      Int
+  member        Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  planId        Int
+  plan          Plan      @relation(fields: [planId], references: [id])
+}
+
+// One row every time a member checks in
+model Attendance {
+  id       Int      @id @default(autoincrement())
+  checkIn  DateTime @default(now())
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
 }
 
 // Workout plan. A common plan is shared by many members,
