@@ -20,6 +20,9 @@ import AttendanceHistory from "./pages/attendance/AttendanceHistory.jsx";
 import WorkoutList from "./pages/workouts/WorkoutList.jsx";
 import WorkoutForm from "./pages/workouts/WorkoutForm.jsx";
 import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
+import MealList from "./pages/meals/MealList.jsx";
+import MealForm from "./pages/meals/MealForm.jsx";
+import MealPrint from "./pages/meals/MealPrint.jsx";
 
 export default function App() {
   return (
@@ -52,6 +55,11 @@ export default function App() {
         <Route path="/workouts/new" element={<WorkoutForm />} />
         <Route path="/workouts/:id/edit" element={<WorkoutForm />} />
         <Route path="/workouts/:id/print" element={<WorkoutPrint />} />
+
+        <Route path="/meals" element={<MealList />} />
+        <Route path="/meals/new" element={<MealForm />} />
+        <Route path="/meals/:id/edit" element={<MealForm />} />
+        <Route path="/meals/:id/print" element={<MealPrint />} />
 
         <Route path="/password" element={<ChangePassword />} />
       </Route>
