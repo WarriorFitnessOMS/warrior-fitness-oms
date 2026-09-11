@@ -26,6 +26,7 @@ export async function getMember(req, res) {
       plan: true,
       payments: { include: { plan: true }, orderBy: { paidAt: "desc" } },
       attendance: { orderBy: { checkIn: "desc" }, take: 10 },
+      progress: { orderBy: { date: "desc" } },
     },
   });
 
