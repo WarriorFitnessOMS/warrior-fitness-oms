@@ -17,6 +17,7 @@ import DueList from "./pages/payments/DueList.jsx";
 import IncomeReport from "./pages/payments/IncomeReport.jsx";
 import CheckIn from "./pages/attendance/CheckIn.jsx";
 import AttendanceHistory from "./pages/attendance/AttendanceHistory.jsx";
+import ScanCheckIn from "./pages/attendance/ScanCheckIn.jsx";
 import MemberCard from "./pages/members/MemberCard.jsx";
 import WorkoutList from "./pages/workouts/WorkoutList.jsx";
 import WorkoutForm from "./pages/workouts/WorkoutForm.jsx";
@@ -24,6 +25,7 @@ import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
 import MealList from "./pages/meals/MealList.jsx";
 import MealForm from "./pages/meals/MealForm.jsx";
 import MealPrint from "./pages/meals/MealPrint.jsx";
+import Progress from "./pages/progress/Progress.jsx";
 
 export default function App() {
   return (
@@ -52,6 +54,7 @@ export default function App() {
 
         <Route path="/attendance" element={<CheckIn />} />
         <Route path="/attendance/history" element={<AttendanceHistory />} />
+        <Route path="/attendance/scan" element={<ScanCheckIn />} />
 
         <Route path="/workouts" element={<WorkoutList />} />
         <Route path="/workouts/new" element={<WorkoutForm />} />
@@ -63,6 +66,7 @@ export default function App() {
         <Route path="/meals/:id/edit" element={<MealForm />} />
         <Route path="/meals/:id/print" element={<MealPrint />} />
 
+        <Route path="/progress" element={<Progress />} />
         <Route path="/password" element={<ChangePassword />} />
       </Route>
     </Routes>

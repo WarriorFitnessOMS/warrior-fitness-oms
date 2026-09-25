@@ -8,6 +8,7 @@ import paymentRoutes from "./payments.js";
 import attendanceRoutes from "./attendance.js";
 import workoutRoutes from "./workouts.js";
 import mealRoutes from "./meals.js";
+import progressRoutes from "./progress.js";
 
 const router = Router();
 
@@ -22,5 +23,6 @@ router.use("/payments", paymentRoutes);
 router.use("/attendance", attendanceRoutes);
 router.use("/workouts", workoutRoutes);
 router.use("/meals", mealRoutes);
+router.use("/progress", progressRoutes);
 
 export default router;
