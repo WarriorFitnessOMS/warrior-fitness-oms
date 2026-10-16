@@ -50,6 +50,8 @@ model Member {
   mealId     Int? // meal plan the member follows (common or custom)
   meal       Meal?        @relation(fields: [mealId], references: [id], onDelete: SetNull)
   progress   Progress[]
+  records    GymRecord[]
+  events     EventWin[]
 }
 
 // Cash payments for a plan
@@ -120,4 +122,31 @@ model Progress {
   note     String?
   memberId Int
   member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+// Gym records like the heaviest deadlift or most push-ups,
+// done in front of the gym admin
+model GymRecord {
+  id       Int      @id @default(autoincrement())
+  exercise String // Deadlift, Push-ups ...
+  value    Float // the result, like 180 or 65
+  unit     String // kg, reps or seconds
+  date     DateTime @default(now())
+  note     String?
+  photo    String? // profile picture as a data url
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+// A bodybuilding or physique event that a member won
+model EventWin {
+  id          Int      @id @default(autoincrement())
+  title       String
+  place       String // like "1st Place" or "Overall Winner"
+  description String?
+  eventDate   DateTime
+  photos      String[] // pictures saved as data urls
+  createdAt   DateTime @default(now())
+  memberId    Int
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
 }
