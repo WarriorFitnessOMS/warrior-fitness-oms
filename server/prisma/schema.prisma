@@ -49,6 +49,7 @@ model Member {
   workout    Workout?     @relation(fields: [workoutId], references: [id], onDelete: SetNull)
   mealId     Int? // meal plan the member follows (common or custom)
   meal       Meal?        @relation(fields: [mealId], references: [id], onDelete: SetNull)
+  progress   Progress[]
 }
 
 // Cash payments for a plan
@@ -107,4 +108,16 @@ model Meal {
   common    Boolean  @default(false)
   createdAt DateTime @default(now())
   members   Member[]
+}
+
+// Weight and BMI records to track progress
+model Progress {
+  id       Int      @id @default(autoincrement())
+  weight   Float // kg
+  height   Float // cm
+  bmi      Float
+  date     DateTime @default(now())
+  note     String?
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
 }
