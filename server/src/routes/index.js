@@ -2,6 +2,7 @@
 import { Router } from "express";
 import auth from "../middleware/auth.js";
 import authRoutes from "./auth.js";
+import dashboardRoutes from "./dashboard.js";
 import memberRoutes from "./members.js";
 import planRoutes from "./plans.js";
 import paymentRoutes from "./payments.js";
@@ -18,6 +19,7 @@ router.use("/auth", authRoutes);
 
 // Everything below needs a token
 router.use(auth);
+router.use("/dashboard", dashboardRoutes);
 router.use("/members", memberRoutes);
 router.use("/plans", planRoutes);
 router.use("/payments", paymentRoutes);
