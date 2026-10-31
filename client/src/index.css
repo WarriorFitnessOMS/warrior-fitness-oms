@@ -58,6 +58,56 @@ main {
   }
 }
 
+/* Screensaver animations */
+.saver {
+  animation: fade-in 0.6s ease-out both;
+}
+.saver-up {
+  animation: saver-up 0.7s ease-out both;
+}
+@keyframes saver-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.saver-pop {
+  animation: saver-pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes saver-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+}
+.saver-glow {
+  background: radial-gradient(circle, rgb(255 90 31 / 0.5), transparent 70%);
+  animation: saver-glow 2.5s ease-in-out infinite;
+}
+@keyframes saver-glow {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}
+.saver-zoom {
+  animation: saver-zoom 8s linear both;
+}
+@keyframes saver-zoom {
+  to {
+    transform: scale(1.15);
+  }
+}
+.saver-bar {
+  animation: saver-bar linear both;
+  transform-origin: left;
+}
+@keyframes saver-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Turn animations off for people who set "reduce motion" */
 @media (prefers-reduced-motion: reduce) {
   * {
