@@ -51,7 +51,26 @@ export async function getDashboard(req, res) {
     upcomingDue,
     notComing,
     chart: await lastSixMonths(),
+    peakHours: await peakHours(),
   });
+}
+
+// Check-ins of the last 30 days counted by day of week and hour, for the heat map
+// grid[0] is Monday, grid[6] is Sunday, each row has one count for every hour from 5 am to 10 pm
+async function peakHours() {
+  const visits = await prisma.attendance.findMany({
+    where: { checkIn: { gte: addDays(startOfToday(), -30) } },
+    select: { checkIn: true },
+  });
+  const grid = [];
+  for (let d = 0; d < 7; d++) grid.push(new Array(18).fill(0));
+  for (const v of visits) {
+    const hour = v.checkIn.getHours();
+    if (hour < 5 || hour > 22) continue;
+    const day = (v.checkIn.getDay() + 6) % 7; // getDay() starts on Sunday
+    grid[day][hour - 5]++;
+  }
+  return grid;
 }
 
 // Income for the last 6 months, for the bar chart
