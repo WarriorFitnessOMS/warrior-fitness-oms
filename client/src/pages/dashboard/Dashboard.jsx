@@ -7,6 +7,7 @@ import Panel from "../../components/Panel.jsx";
 import StatCard from "../../components/StatCard.jsx";
 import Table from "../../components/Table.jsx";
 import IncomeChart from "./IncomeChart.jsx";
+import PeakHours from "./PeakHours.jsx";
 import Clock from "./Clock.jsx";
 import WhatsAppButton from "../../components/WhatsAppButton.jsx";
 import Button from "../../components/Button.jsx";
@@ -54,9 +55,15 @@ export default function Dashboard() {
         </div>
       </Panel>
 
-      <Panel title="Monthly Income">
-        <IncomeChart data={data.chart} />
-      </Panel>
+      {/* Income chart and peak hours side by side */}
+      <div className="mb-6 grid grid-cols-2 gap-6">
+        <Panel title="Monthly Income" inRow>
+          <IncomeChart data={data.chart} />
+        </Panel>
+        <Panel title="Peak Hours (last 30 days)" inRow>
+          <PeakHours grid={data.peakHours} />
+        </Panel>
+      </div>
 
       <Panel title="Upcoming Payments (next 7 days)">
         <Table headers={["Member", "Phone", "Plan", "Next Due Date", ""]}>
