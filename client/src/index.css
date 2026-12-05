@@ -1,0 +1,117 @@
+/* Tailwind and our gym colors (taken from the Figma design) */
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #ff5a1f;
+  --color-brand-dark: #d92d0b;
+  --color-page: #1c1c1c;
+  --color-panel: #2a2a2a;
+  --color-side: #0b0b0b;
+  --color-line: #3d3d3d;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  @apply bg-page text-white font-sans;
+}
+
+/* Hide these parts when printing a receipt */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Soft orange glow in the page corner so the background is not flat */
+main {
+  background: radial-gradient(circle at top right, rgb(255 90 31 / 0.08), transparent 40%);
+}
+
+/* Cards lift up a little and get an orange edge on hover */
+.card {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-brand);
+  box-shadow: 0 10px 25px rgb(255 90 31 / 0.15);
+}
+
+/* Pages and cards slide in when they open */
+.fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Small green dot that blinks to show live data */
+.live-dot {
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Screensaver animations */
+.saver {
+  animation: fade-in 0.6s ease-out both;
+}
+.saver-up {
+  animation: saver-up 0.7s ease-out both;
+}
+@keyframes saver-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.saver-pop {
+  animation: saver-pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes saver-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+}
+.saver-glow {
+  background: radial-gradient(circle, rgb(255 90 31 / 0.5), transparent 70%);
+  animation: saver-glow 2.5s ease-in-out infinite;
+}
+@keyframes saver-glow {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}
+.saver-zoom {
+  animation: saver-zoom 8s linear both;
+}
+@keyframes saver-zoom {
+  to {
+    transform: scale(1.15);
+  }
+}
+.saver-bar {
+  animation: saver-bar linear both;
+  transform-origin: left;
+}
+@keyframes saver-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Turn animations off for people who set "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
