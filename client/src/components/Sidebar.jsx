@@ -1,10 +1,11 @@
 // Black menu on the left side
 import { NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, KeyRound, LogOut } from "lucide-react";
 import Logo from "./Logo.jsx";
 
 const links = [
   { to: "/", text: "Dashboard", icon: LayoutDashboard },
+  { to: "/password", text: "Change Password", icon: KeyRound },
 ];
 
 export default function Sidebar() {
