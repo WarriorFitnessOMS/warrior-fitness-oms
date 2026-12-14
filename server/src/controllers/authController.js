@@ -23,6 +23,9 @@ export async function changePassword(req, res) {
   const { oldPassword, newPassword } = req.body;
   const admin = await prisma.admin.findUnique({ where: { id: req.admin.id } });
 
+  if (!(await bcrypt.compare(oldPassword, admin.password))) {
+    return res.status(400).json({ message: "Old password is wrong" });
+  }
   if (!newPassword || newPassword.length < 6) {
     return res.status(400).json({ message: "New password needs at least 6 characters" });
   }
