@@ -1,10 +1,11 @@
 // Black menu on the left side
 import { NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Tags, KeyRound, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Tags, KeyRound, LogOut } from "lucide-react";
 import Logo from "./Logo.jsx";
 
 const links = [
   { to: "/", text: "Dashboard", icon: LayoutDashboard },
+  { to: "/members", text: "Members", icon: Users },
   { to: "/plans", text: "Plans", icon: Tags },
   { to: "/password", text: "Change Password", icon: KeyRound },
 ];
