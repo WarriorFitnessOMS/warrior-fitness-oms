@@ -29,21 +29,30 @@ model Plan {
 
 // Gym members (they do not log in)
 model Member {
-  id         Int       @id @default(autoincrement())
+  id         Int          @id @default(autoincrement())
   fullName   String
   phone      String
   email      String?
   gender     String
   birthDate  DateTime?
   address    String?
-  joinDate   DateTime  @default(now())
-  active     Boolean   @default(true)
+  joinDate   DateTime     @default(now())
+  active     Boolean      @default(true)
   expiryDate DateTime? // set when a payment is made
   frozenAt   DateTime? // date the membership was frozen (null = not frozen)
   planId     Int?
-  plan       Plan?     @relation(fields: [planId], references: [id])
+  plan       Plan?        @relation(fields: [planId], references: [id])
+  attendance Attendance[]
   workoutId  Int? // workout plan the member follows (common or custom)
-  workout    Workout?  @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+  workout    Workout?     @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+}
+
+// One row every time a member checks in
+model Attendance {
+  id       Int      @id @default(autoincrement())
+  checkIn  DateTime @default(now())
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
 }
 
 // Workout plan. A common plan is shared by many members,
