@@ -5,6 +5,9 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/auth/Login.jsx";
 import ChangePassword from "./pages/auth/ChangePassword.jsx";
 import Dashboard from "./pages/dashboard/Dashboard.jsx";
+import MemberList from "./pages/members/MemberList.jsx";
+import MemberForm from "./pages/members/MemberForm.jsx";
+import MemberProfile from "./pages/members/MemberProfile.jsx";
 import PlanList from "./pages/plans/PlanList.jsx";
 import PlanForm from "./pages/plans/PlanForm.jsx";
 
@@ -16,6 +19,11 @@ export default function App() {
       {/* Every page below needs login */}
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
+
+        <Route path="/members" element={<MemberList />} />
+        <Route path="/members/new" element={<MemberForm />} />
+        <Route path="/members/:id" element={<MemberProfile />} />
+        <Route path="/members/:id/edit" element={<MemberForm />} />
 
         <Route path="/plans" element={<PlanList />} />
         <Route path="/plans/new" element={<PlanForm />} />

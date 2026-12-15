@@ -4,6 +4,7 @@ import prisma from "../db.js";
 // GET /api/plans
 export async function getPlans(req, res) {
   const plans = await prisma.plan.findMany({
+    include: { _count: { select: { members: true } } },
   });
   res.json(plans);
 }
@@ -26,6 +27,7 @@ export async function updatePlan(req, res) {
 // DELETE /api/plans/:id
 export async function deletePlan(req, res) {
   const id = Number(req.params.id);
+  await prisma.member.updateMany({ where: { planId: id }, data: { planId: null } });
   await prisma.plan.delete({ where: { id } });
   res.json({ message: "Plan deleted" });
 }
