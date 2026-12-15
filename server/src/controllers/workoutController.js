@@ -82,6 +82,6 @@ function readExercises(body) {
       name: e.name,
       sets: Number(e.sets) || 1,
       reps: String(e.reps),
-      weight: Number(e.weight),
+      weight: e.weight ? Number(e.weight) : null,
     }));
 }
