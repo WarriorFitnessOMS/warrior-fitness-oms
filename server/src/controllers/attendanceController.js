@@ -6,6 +6,12 @@ import { addDays, startOfDay, startOfToday } from "../utils/dates.js";
 export async function checkIn(req, res) {
   const memberId = Number(req.body.memberId);
 
+  // A frozen member can not check in
+  const member = await prisma.member.findUnique({ where: { id: memberId } });
+  if (member?.frozenAt) {
+    return res.status(400).json({ message: "This membership is frozen" });
+  }
+
   // Date and time of the check-in (the admin can enter an earlier time)
   const checkIn = req.body.checkIn ? new Date(req.body.checkIn) : new Date();
   const day = startOfDay(checkIn);
