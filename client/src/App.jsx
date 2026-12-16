@@ -17,6 +17,7 @@ import DueList from "./pages/payments/DueList.jsx";
 import IncomeReport from "./pages/payments/IncomeReport.jsx";
 import CheckIn from "./pages/attendance/CheckIn.jsx";
 import AttendanceHistory from "./pages/attendance/AttendanceHistory.jsx";
+import MemberCard from "./pages/members/MemberCard.jsx";
 import WorkoutList from "./pages/workouts/WorkoutList.jsx";
 import WorkoutForm from "./pages/workouts/WorkoutForm.jsx";
 import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/members/new" element={<MemberForm />} />
         <Route path="/members/:id" element={<MemberProfile />} />
         <Route path="/members/:id/edit" element={<MemberForm />} />
+        <Route path="/members/:id/card" element={<MemberCard />} />
 
         <Route path="/plans" element={<PlanList />} />
         <Route path="/plans/new" element={<PlanForm />} />
