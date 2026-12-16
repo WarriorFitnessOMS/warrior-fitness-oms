@@ -1,0 +1,32 @@
+# Runs the whole system: database + backend + frontend
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: wf
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wf123}
+      POSTGRES_DB: warrior_fitness
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: always
+
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: postgresql://wf:${DB_PASSWORD:-wf123}@db:5432/warrior_fitness
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret}
+      PORT: 4000
+    depends_on:
+      - db
+    restart: always
+
+  client:
+    build: ./client
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - server
+    restart: always
+
+volumes:
+  dbdata:
