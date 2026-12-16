@@ -4,6 +4,8 @@ import auth from "../middleware/auth.js";
 import authRoutes from "./auth.js";
 import memberRoutes from "./members.js";
 import planRoutes from "./plans.js";
+import attendanceRoutes from "./attendance.js";
+import workoutRoutes from "./workouts.js";
 
 const router = Router();
 
@@ -14,5 +16,7 @@ router.use("/auth", authRoutes);
 router.use(auth);
 router.use("/members", memberRoutes);
 router.use("/plans", planRoutes);
+router.use("/attendance", attendanceRoutes);
+router.use("/workouts", workoutRoutes);
 
 export default router;

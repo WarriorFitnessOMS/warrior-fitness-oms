@@ -4,6 +4,7 @@ import prisma from "../db.js";
 // GET /api/plans
 export async function getPlans(req, res) {
   const plans = await prisma.plan.findMany({
+    orderBy: { price: "asc" },
     include: { _count: { select: { members: true } } },
   });
   res.json(plans);
