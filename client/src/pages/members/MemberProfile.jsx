@@ -75,6 +75,7 @@ export default function MemberProfile() {
     <div>
       <PageTitle title={m.fullName}>
         <Button color="grey" onClick={exportCsv}>Export CSV</Button>
+        <Link to={"/members/" + id + "/card"}><Button color="grey">Print Card</Button></Link>
         <Link to={"/members/" + id + "/edit"}><Button color="grey">Edit</Button></Link>
         <Button color={m.frozenAt ? "orange" : "grey"} onClick={freeze}>
           {m.frozenAt ? "Unfreeze" : "Freeze"}
