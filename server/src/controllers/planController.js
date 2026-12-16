@@ -28,6 +28,13 @@ export async function updatePlan(req, res) {
 // DELETE /api/plans/:id
 export async function deletePlan(req, res) {
   const id = Number(req.params.id);
+  const used = await prisma.payment.count({ where: { planId: id } });
+
+  // Do not delete a plan that already has payments
+  if (used > 0) {
+    return res.status(400).json({ message: "This plan has payments, so it cannot be deleted" });
+  }
+
   await prisma.member.updateMany({ where: { planId: id }, data: { planId: null } });
   await prisma.plan.delete({ where: { id } });
   res.json({ message: "Plan deleted" });
