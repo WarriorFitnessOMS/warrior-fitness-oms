@@ -2,8 +2,11 @@
 import { date } from "./format.js";
 import { memberStatus } from "./status.js";
 
+// 0712345678 -> 94712345678 (Sri Lanka code)
 export function waNumber(phone) {
-  return (phone || "").replace(/\D/g, "");
+  const digits = (phone || "").replace(/\D/g, "");
+  if (digits.startsWith("0")) return "94" + digits.slice(1);
+  return digits;
 }
 
 export function reminderLink(member) {
