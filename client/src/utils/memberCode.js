@@ -1,6 +1,6 @@
 // Member code used on the ID card and in the QR code, e.g. id 7 -> "WF007"
 export function memberCode(id) {
-  return "WF" + id;
+  return "WF" + String(id).padStart(3, "0");
 }
 
 // "WF007" -> 7 (returns null if the text is not a member code)
