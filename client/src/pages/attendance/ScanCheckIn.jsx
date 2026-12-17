@@ -16,6 +16,7 @@ import attendanceLinks from "./attendanceLinks.js";
 export default function ScanCheckIn() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
+  const lastScan = useRef({ code: "", at: 0 }); // stops the same card being read again and again
   const busy = useRef(false);
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraError, setCameraError] = useState("");
@@ -27,6 +28,8 @@ export default function ScanCheckIn() {
   async function handleCode(code) {
     const now = Date.now();
     if (busy.current) return;
+    if (code === lastScan.current.code && now - lastScan.current.at < 5000) return;
+    lastScan.current = { code, at: now };
     busy.current = true;
 
     let res;
