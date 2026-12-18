@@ -2,7 +2,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Users, Tags, Wallet, CalendarCheck,
-  Dumbbell, Salad, TrendingUp, KeyRound, LogOut,
+  Dumbbell, Salad, TrendingUp, Trophy, KeyRound, LogOut,
 } from "lucide-react";
 import Logo from "./Logo.jsx";
 
@@ -15,6 +15,7 @@ const links = [
   { to: "/workouts", text: "Workouts", icon: Dumbbell },
   { to: "/meals", text: "Meal Plans", icon: Salad },
   { to: "/progress", text: "Progress", icon: TrendingUp },
+  { to: "/leaderboard", text: "Leaderboard", icon: Trophy },
   { to: "/password", text: "Change Password", icon: KeyRound },
 ];
 
