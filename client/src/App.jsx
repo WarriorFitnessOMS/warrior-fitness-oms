@@ -25,6 +25,7 @@ import WorkoutPrint from "./pages/workouts/WorkoutPrint.jsx";
 import MealList from "./pages/meals/MealList.jsx";
 import MealForm from "./pages/meals/MealForm.jsx";
 import MealPrint from "./pages/meals/MealPrint.jsx";
+import Progress from "./pages/progress/Progress.jsx";
 
 export default function App() {
   return (
@@ -65,6 +66,7 @@ export default function App() {
         <Route path="/meals/:id/edit" element={<MealForm />} />
         <Route path="/meals/:id/print" element={<MealPrint />} />
 
+        <Route path="/progress" element={<Progress />} />
         <Route path="/password" element={<ChangePassword />} />
       </Route>
     </Routes>
