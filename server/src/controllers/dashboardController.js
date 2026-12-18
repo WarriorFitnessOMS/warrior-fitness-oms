@@ -55,10 +55,11 @@ export async function getDashboard(req, res) {
   });
 }
 
-// Check-ins counted by day of week and hour, for the heat map
+// Check-ins of the last 30 days counted by day of week and hour, for the heat map
 // grid[0] is Monday, grid[6] is Sunday, each row has one count for every hour from 5 am to 10 pm
 async function peakHours() {
   const visits = await prisma.attendance.findMany({
+    where: { checkIn: { gte: addDays(startOfToday(), -30) } },
     select: { checkIn: true },
   });
   const grid = [];
