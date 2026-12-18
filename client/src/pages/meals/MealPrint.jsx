@@ -3,6 +3,8 @@ import { useParams, useSearchParams } from "react-router-dom";
 import useApi from "../../hooks/useApi.js";
 import Logo from "../../components/Logo.jsx";
 import Button from "../../components/Button.jsx";
+import { mealImage } from "../../utils/planImage.js";
+import { download, shareWhatsApp } from "../../utils/share.js";
 import { mealLines } from "./mealLines.js";
 
 export default function MealPrint() {
@@ -20,6 +22,13 @@ export default function MealPrint() {
   const lines = mealLines(plan.details);
   const meals = lines.filter((m) => m.title && !m.title.startsWith("Note"));
   const notes = lines.filter((m) => !m.title || m.title.startsWith("Note"));
+
+  // Message sent with the image
+  const message = member && `Hi ${member.fullName.split(" ")[0]}, here is your meal plan from Warrior Fitness. Stick to it and see you at the gym!`;
+
+  async function sendWhatsApp() {
+    shareWhatsApp(await mealImage(plan, member), member.phone, message);
+  }
 
   return (
     <div className="max-w-3xl rounded-3xl bg-white p-8 text-black">
@@ -69,7 +78,19 @@ export default function MealPrint() {
 
       <div className="no-print mt-6 flex gap-3">
         <Button className="text-white" onClick={() => window.print()}>Print</Button>
+        <Button color="grey" onClick={async () => download(await mealImage(plan, member))}>Download Image</Button>
+        {/* Only when we know the member, so there is a phone number to send to */}
+        {member && (
+          <button onClick={sendWhatsApp} className="rounded-lg bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-500">
+            Send on WhatsApp
+          </button>
+        )}
       </div>
+      {member && (
+        <p className="no-print mt-2 text-sm text-gray-500">
+          If the share menu does not open, the image is downloaded. Attach it in the WhatsApp chat that opens.
+        </p>
+      )}
     </div>
   );
 }
