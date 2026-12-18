@@ -3,6 +3,8 @@ import { useParams, useSearchParams } from "react-router-dom";
 import useApi from "../../hooks/useApi.js";
 import Logo from "../../components/Logo.jsx";
 import Button from "../../components/Button.jsx";
+import { workoutImage } from "../../utils/planImage.js";
+import { download, shareWhatsApp } from "../../utils/share.js";
 import { groupByDay, weightText } from "./exercises.js";
 
 export default function WorkoutPrint() {
@@ -15,6 +17,13 @@ export default function WorkoutPrint() {
 
   // The member to print: the searched member, or the owner of a custom plan
   const member = plan.members.find((m) => String(m.id) === memberId) || (!plan.common && plan.members[0]);
+
+  // Message sent with the image
+  const message = member && `Hi ${member.fullName.split(" ")[0]}, here is your workout plan from Warrior Fitness. Stick to it and see you at the gym!`;
+
+  async function sendWhatsApp() {
+    shareWhatsApp(await workoutImage(plan, member), member.phone, message);
+  }
 
   return (
     <div className="max-w-3xl rounded-3xl bg-white p-8 text-black">
@@ -72,7 +81,19 @@ export default function WorkoutPrint() {
 
       <div className="no-print mt-6 flex gap-3">
         <Button className="text-white" onClick={() => window.print()}>Print</Button>
+        <Button color="grey" onClick={async () => download(await workoutImage(plan, member))}>Download Image</Button>
+        {/* Only when we know the member, so there is a phone number to send to */}
+        {member && (
+          <button onClick={sendWhatsApp} className="rounded-lg bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-500">
+            Send on WhatsApp
+          </button>
+        )}
       </div>
+      {member && (
+        <p className="no-print mt-2 text-sm text-gray-500">
+          If the share menu does not open, the image is downloaded. Attach it in the WhatsApp chat that opens.
+        </p>
+      )}
     </div>
   );
 }
