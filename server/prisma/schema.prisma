@@ -1,0 +1,152 @@
+// Database design for Warrior Fitness OMS
+// Each "model" becomes one table in PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// The one admin login for the gym
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String // saved as a bcrypt hash, never plain text
+}
+
+// Membership plans like Monthly, 3 Months, Yearly
+model Plan {
+  id           Int       @id @default(autoincrement())
+  name         String
+  price        Int // in rupees
+  durationDays Int
+  description  String?
+  members      Member[]
+  payments     Payment[]
+}
+
+// Gym members (they do not log in)
+model Member {
+  id         Int          @id @default(autoincrement())
+  fullName   String
+  phone      String
+  email      String?
+  gender     String
+  birthDate  DateTime?
+  address    String?
+  joinDate   DateTime     @default(now())
+  active     Boolean      @default(true)
+  expiryDate DateTime? // set when a payment is made
+  frozenAt   DateTime? // date the membership was frozen (null = not frozen)
+  planId     Int?
+  plan       Plan?        @relation(fields: [planId], references: [id])
+  payments   Payment[]
+  attendance Attendance[]
+  workoutId  Int? // workout plan the member follows (common or custom)
+  workout    Workout?     @relation(fields: [workoutId], references: [id], onDelete: SetNull)
+  mealId     Int? // meal plan the member follows (common or custom)
+  meal       Meal?        @relation(fields: [mealId], references: [id], onDelete: SetNull)
+  progress   Progress[]
+  records    GymRecord[]
+  events     EventWin[]
+}
+
+// Cash payments for a plan
+model Payment {
+  id            Int       @id @default(autoincrement())
+  transactionNo String    @unique
+  amount        Int
+  method        String    @default("Cash")
+  paidAt        DateTime  @default(now())
+  expiryDate    DateTime?
+  note          String?
+  memberId      Int
+  member        Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  planId        Int
+  plan          Plan      @relation(fields: [planId], references: [id])
+}
+
+// One row every time a member checks in
+model Attendance {
+  id       Int      @id @default(autoincrement())
+  checkIn  DateTime @default(now())
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+// Workout plan. A common plan is shared by many members,
+// a custom plan is made for one member.
+model Workout {
+  id        Int        @id @default(autoincrement())
+  title     String
+  details   String? // extra notes for the member
+  common    Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  members   Member[]
+  exercises Exercise[]
+}
+
+// One exercise row inside a workout plan
+model Exercise {
+  id        Int     @id @default(autoincrement())
+  day       String // Monday, Tuesday ...
+  name      String
+  sets      Int
+  reps      String // "10" or "8-12" or "30 sec"
+  weight    Float? // kg, empty for body weight
+  workoutId Int
+  workout   Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+}
+
+// Meal plan. A common plan is shared by many members,
+// a custom plan is made for one member.
+model Meal {
+  id        Int      @id @default(autoincrement())
+  title     String
+  details   String
+  common    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  members   Member[]
+}
+
+// Weight and BMI records to track progress
+model Progress {
+  id       Int      @id @default(autoincrement())
+  weight   Float // kg
+  height   Float // cm
+  bmi      Float
+  date     DateTime @default(now())
+  note     String?
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+// Gym records like the heaviest deadlift or most push-ups,
+// done in front of the gym admin
+model GymRecord {
+  id       Int      @id @default(autoincrement())
+  exercise String // Deadlift, Push-ups ...
+  value    Float // the result, like 180 or 65
+  unit     String // kg, reps or seconds
+  date     DateTime @default(now())
+  note     String?
+  photo    String? // profile picture as a data url
+  memberId Int
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
+
+// A bodybuilding or physique event that a member won
+model EventWin {
+  id          Int      @id @default(autoincrement())
+  title       String
+  place       String // like "1st Place" or "Overall Winner"
+  description String?
+  eventDate   DateTime
+  photos      String[] // pictures saved as data urls
+  createdAt   DateTime @default(now())
+  memberId    Int
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+}
